@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080707">
+<title>THE STRUGGLER | Happy Birthday</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+:root {
+  --bg: #080707;
+  --red: #a41622;
+  --bright: #e52b37;
+  --text: #d6cdc2;
+  --muted: #96877d;
+  --line: #42151a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Crimson Text', serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--red); color: white; }
+
+#embers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--bright);
+  z-index: 30;
+  box-shadow: 0 0 12px var(--bright);
+}
+
+.seal {
+  width: 90px;
+  height: 90px;
+  border: none;
+  transform: none;
+  margin: 40px auto;
+}
+
+.seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px #a4162260);
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 3px;
+  z-index: 5;
+}
+
+nav a {
+  color: var(--bright);
+  text-decoration: none;
+  font-weight: 900;
+}
+
+nav span { color: var(--muted); }
+
+.hero {
+  min-height: 100svh;
+  padding: 110px 22px 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #361014 0%, #180a0c 38%, #080707 75%);
+}
+
+.hero::before {
+  content: "BERSERK";
+  position: absolute;
+  white-space: nowrap;
+  font: 900 clamp(75px, 18vw, 230px) 'Cinzel', serif;
+  color: transparent;
+  -webkit-text-stroke: 1px #a416221c;
+  transform: rotate(-9deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.eyebrow, .chapter {
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 5px;
+  color: var(--bright);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font: 900 clamp(48px, 10vw, 100px)/1.1 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+.hero h1 span, h2 em { color: var(--bright); }
+
+.hero-subtitle {
+  margin-top: 25px;
+  color: #b5a69a;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 530px;
+  margin: 18px auto 30px;
+  font-size: 19px;
+  color: #a99b91;
+}
+
+.btn {
+  display: inline-block;
+  background: #94151f;
+  border: 1px solid #c52a36;
+  color: white;
+  padding: 12px 25px;
+  cursor: pointer;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 3px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #c31b29;
+  box-shadow: 0 0 30px #a4162250;
+  transform: translateY(-3px);
+}
+
+.scroll {
+  position: absolute;
+  bottom: 22px;
+  z-index: 2;
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 4px;
+  color: #75655e;
+}
+
+section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 7%;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  font: 600 clamp(28px, 5vw, 46px)/1.3 'Cinzel', serif;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.muted { color: var(--muted); }
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #76202a, transparent);
+  position: relative;
+  z-index: 2;
+}
+
+.quote {
+  border-left: 2px solid var(--red);
+  padding: 20px 25px;
+  margin: 35px 0;
+  font-size: 23px;
+  font-style: italic;
+  background: linear-gradient(90deg, #a4162210, transparent);
+  color: #d6c3b5;
+}
+
+.quote small {
+  display: block;
+  margin-top: 12px;
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.dark {
+  background: linear-gradient(140deg, #160b0c, #090707 70%, #20090c);
+  border-top: 1px solid #371317;
+  border-bottom: 1px solid #371317;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.card {
+  padding: 25px 20px;
+  background: #0b0808;
+  border: 1px solid #392024;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font: 13px 'Cinzel', serif;
+  color: #d6c3b5;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 17px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.symbol {
+  font: 900 clamp(80px, 15vw, 145px) 'Cinzel', serif;
+  color: transparent;
+  -webkit-text-stroke: 1px #9f2632;
+  text-align: center;
+  padding: 40px;
+  background: radial-gradient(ellipse, #351015, #0b0808 70%);
+  border: 1px solid #42151a;
+  margin: 30px 0;
+}
+
+.timeline {
+  border-left: 1px solid #6d1b25;
+  padding-left: 25px;
+  margin: 35px 0;
+}
+
+.timeline article {
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.timeline article::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  background: var(--bright);
+  transform: rotate(45deg);
+}
+
+.timeline h3 {
+  font: 13px 'Cinzel', serif;
+  margin-bottom: 7px;
+}
+
+.timeline p { color: var(--muted); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  color: #66534e;
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 3px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ARTWORK */
+.art-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #a4162240);
+  transition: transform .5s, filter .5s;
+}
+
+.art-image:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 28px #e52b3760);
+}
+
+.berserk-art {
+  width: min(260px, 65vw);
+  margin: 30px auto;
+  opacity: .9;
+}
+
+.doom-art {
+  width: min(210px, 55vw);
+  margin: 20px auto 35px;
+  opacity: .9;
+}
+
+.guts-scene {
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  overflow: hidden;
+  border: 1px solid #42151a;
+  background: #10090a;
+  box-shadow: 0 0 35px #a4162210;
+}
+
+.guts-scene img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%) contrast(1.15) brightness(.75);
+  transition: .5s;
+}
+
+.guts-scene:hover img {
+  filter: grayscale(65%) contrast(1.2) brightness(.9);
+}
+
+.guts-caption {
+  padding: 15px;
+  text-align: center;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 3px;
+  color: var(--bright);
+  border-top: 1px solid #42151a;
+}
+
+.final {
+  min-height: 100svh;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(ellipse at center, #351015, #15090a 45%, #080707 78%);
+}
+
+.final .container { max-width: 760px; }
+
+.final h2 {
+  font-size: clamp(36px, 7vw, 68px);
+  margin-bottom: 28px;
+}
+
+.final p {
+  font-size: 20px;
+  color: #c4b5a8;
+  margin-bottom: 22px;
+}
+
+.seal {
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--red);
+  color: var(--bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 23px 'Cinzel', serif;
+  transform: rotate(45deg);
+  margin: 40px auto;
+}
+
+.last-line { font-size: clamp(23px, 5vw, 37px) !important; }
+
+.signature {
+  font: 12px 'Cinzel', serif;
+  color: var(--bright);
+  letter-spacing: 4px;
+  margin: 35px 0;
+}
+
+.signature span {
+  display: block;
+  margin-top: 12px;
+  color: #77685f;
+  font-size: 9px;
+}
+
+#toast {
+  position: fixed;
+  z-index: 40;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 15px);
+  opacity: 0;
+  pointer-events: none;
+  background: #190b0d;
+  border: 1px solid var(--red);
+  padding: 12px 20px;
+  transition: .3s;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 650px) {
+  nav { padding: 20px 5%; font-size: 8px; }
+  section { padding: 70px 7%; }
+  .grid { grid-template-columns: 1fr; }
+  .quote { padding: 17px; font-size: 20px; }
+  .guts-scene img { max-height: 340px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.doom-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto;
+  padding: 30px;
+  min-height: 220px;
+  background: radial-gradient(ellipse, #351015, #0b0808 70%);
+  border: 1px solid #42151a;
+}
+
+.doom-emblem img {
+  width: min(180px, 65%);
+  max-height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #a4162260);
+  transition: transform .4s, filter .4s;
+}
+
+.doom-emblem img:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 28px #e52b3780);
+}
+
+.berserk-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto;
+  padding: 30px;
+  min-height: 220px;
+  background: radial-gradient(ellipse, #351015, #0b0808 70%);
+  border: 1px solid #42151a;
+}
+
+.berserk-emblem img {
+  width: min(150px, 55%);
+  max-height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #a4162260);
+  transition: transform .4s, filter .4s;
+}
+
+.berserk-emblem img:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 28px #e52b3780);
+}
+
+</style>
+</head>
+
+<body>
+<canvas id="embers"></canvas>
+<div class="progress" id="progress"></div>
+
+<nav>
+  <a href="#home">✦ THE STRUGGLER</a>
+  <span>A STORY OF SURVIVAL</span>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">A STORY WRITTEN IN BLOOD & IRON</div>
+    <h1>THE<br><span>STRUGGLER.</span></h1>
+    <div class="hero-subtitle">Bazı savaşlar kazanmak için verilmez.</div>
+    <p class="hero-description">
+      Bazı insanlar karanlığın içinden geçer.
+      Bazılarıysa karanlığın kendisine kafa tutar.
+      Bu hikâye, ikinci türden bir adamın hikâyesi.
+    </p>
+    <a href="#chapter1" class="btn">HİKÂYEYİ BAŞLAT ↓</a>
+  </div>
+  <div class="scroll">AŞAĞI İN VE HATIRLA</div>
+</header>
+
+<div class="divider"></div>
+
+<section id="chapter1">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER I — THE BEGINNING</div>
+    <h2>Her hikâyenin bir <em>başlangıcı</em> vardır.</h2>
+    <p>
+      Bir zamanlar bir köyde, kendi dünyasında büyüyen bir çocuk vardı.
+      Uzun boylu, yapılı, dışarıdan bakınca kolay kolay yıkılmayacak
+      biri gibi görünürdü.
+    </p>
+    <p>
+      Ama insanın dışarıdan nasıl göründüğüyle içinde neler taşıdığı
+      aynı şey değildir. Hayat ona bazı şeyleri erkenden öğretti.
+      Bazı savaşlar daha kılıcı eline almadan başlamıştı.
+    </p>
+    <div class="berserk-emblem">
+  <img src="images/berserk.png" alt="Berserk Brand of Sacrifice">
+	</div>
+    <div class="quote">
+      İnsanların gördüğü şey bedenindi.
+      Görmedikleri şeyse o bedenin içinde her gün yeniden ayağa kalkan adamdı.
+      <small>THE FIRST RULE</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="dark" id="chapter2">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER II — OLD DAYS</div>
+    <h2>Demir kokan <em>günler.</em></h2>
+    <p>Sonra lise geldi. Ve o yıllarda yollarımız kesişti.</p>
+    <p>
+      Beraber spora gittiğimiz günleri hatırlıyor musun?
+      Ağırlıkların sesi, set aralarında edilen muhabbetler,
+      bazen saçma sapan konular, bazen de dünyanın bütün sorunlarını
+      çözecekmişiz gibi yaptığımız konuşmalar...
+    </p>
+    <p>
+      O zamanlar önümüzde ne olduğunu bilmiyorduk.
+      Hangi yolların bizi yoracağını, hangi hayallerin gecikeceğini
+      bilmiyorduk. Ama o günlerde bir şey vardı:
+      devam ediyorduk. Bir set daha. Bir tekrar daha.
+    </p>
+    <div class="quote">
+      Demir yine demir. Yıllar geçmiş olsa da bazı anılar pas tutmuyor kardeşim.
+      <small>NO DAYS OFF FROM THE MEMORY</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<section id="chapter3">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER III — THE MIND</div>
+    <h2>Bir adamın içinde <em>başka bir dünya</em> vardır.</h2>
+    <p>
+      Sen hiçbir zaman sadece kaslardan ibaret biri olmadın.
+      Kitapların arasında dolaşan, bir cümlenin üstünde uzun uzun
+      duran, herkesin geçip gittiği bir şeyi kafasında tekrar tekrar
+      çeviren bir tarafın vardı.
+    </p>
+    <p>
+      Türkçe eğitimi, Afyon'daki üniversite yılları, yüksek lisans...
+      Edebiyatın ve düşüncenin peşinden gittin. Çünkü senin için
+      yaşamak yalnızca günü bitirmek değildi; yaşadığın şeyi
+      anlamak da gerekiyordu.
+    </p>
+    <p>
+      Ama fazla düşünen insanlar bazen kendi zihinlerinde yorulur.
+      Bir ihtimali on kere tartar, geleceği gecenin bir yarısı
+      yeniden yazar, henüz yaşanmamış yenilgileri bugünden hisseder.
+    </p>
+    <p>
+      Pesimist tarafını biliyorum. Her şeyin iyi biteceğine
+      inanmadığını da. Ama umutlu olmak için geleceğin güzel
+      olacağına inanmak zorunda değilsin.
+      Bazen yalnızca bir adım daha atarsın.
+    </p>
+    <div class="quote">
+      Karanlığı anlamak, onun sana hükmetmesi gerektiği anlamına gelmez.
+      <small>MEMENTO MORI</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="dark" id="chapter4">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER IV — THE ECLIPSE</div>
+    <h2>Hayat kendi <em>Eclipse'ini</em> yaşattı.</h2>
+    <p>
+      Aile içinde yaşadıkların, eğitim hayatındaki zorluklar,
+      hocalarınla yaşadığın hayal kırıklıkları...
+      Herkesin kolayca geçip gittiği yollar senin için
+      bazen birer savaşa dönüştü.
+    </p>
+    <p>
+      Yüksek lisansı bitirdin. Çabaladın. Bir şeyler başarmak için
+      uğraştın. Ama sonunda emeğinin karşılığını alman gereken
+      yerde kapılar yüzüne kapandı.
+    </p>
+    <p>
+      Bu ülkede bazen insanın önüne bilgi, emek ve liyakat
+      değil, başka şeyler geçiyor. Bunun adil olmadığını biliyoruz.
+      Ama bütün bunların senin değerini belirlemesine izin verme.
+    </p>
+    <p>
+      Belki de en kötüsü başarısız olmak değildi.
+      Bunca uğraştan sonra yeniden başlamak zorunda kalmaktı.
+    </p>
+    <div class="doom-emblem">
+  <img src="images/doom-sigil.png" alt="DOOM Slayer Sigil">
+</div>
+    <div class="quote">
+      Sana haksızlık yapılmış olması, senin eksik olduğun anlamına gelmez.
+      <small>REMEMBER THIS</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="chapter5">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER V — THE STRUGGLER</div>
+
+    <div class="berserk-art">
+      <img src="images/berserk.png"
+           alt="Berserk damgası"
+           class="art-image"
+           loading="lazy">
+    </div>
+
+    <h2>Ve bir gün, Guts'ı <em>tanıdın.</em></h2>
+    <p>
+      Yüksek lisans döneminde Berserk'e başladın.
+      Sonra o hikâyeyi anlatmaya başladın. Guts'tan söz ettin.
+      Onun yaşadıklarından, taşıdığı yükten, yalnızlığından ve
+      bütün bunlara rağmen savaşmayı sürdürmesinden.
+    </p>
+
+    <div class="guts-scene">
+      <img src="images/guts.png"
+           alt="Guts — The Struggler"
+           loading="lazy">
+      <div class="guts-caption">HE NEVER STOPPED FIGHTING</div>
+    </div>
+
+    <p>Ne zaman buluşsak konu bir şekilde yine oraya geliyor. Guts gibi...</p>
+    <p>
+      Belki de onda sevdiğin şey, her zaman kazanması değildi.
+      Onu özel yapan, dünya ona karşı döndüğünde bile kendi
+      yolunda yürümeyi sürdürmesiydi.
+    </p>
+    <p>
+      Guts acı çekmeyi seçmedi. Yaşadıklarını hak etmedi.
+      Ama başına gelenlerin onun hikâyesinin sonunu yazmasına
+      da izin vermedi.
+    </p>
+    <div class="quote">
+      Guts gibi.
+      <small>İKİ KELİME. BİR SÜRÜ ANLAM.</small>
+    </div>
+    <p>
+      Senin hayatın bir manga değil. Her şeyin sonunda anlamlı
+      bir karşılık bulacağının garantisi de yok.
+      Ama başından geçenlerin seni tanımlamasına mecbur değilsin.
+    </p>
+    <p>
+      Bir kez daha başlamak zorunda kalabilirsin.
+      Bir kez daha yorulabilirsin. Bir kez daha yolunu sorgulayabilirsin.
+      <strong>Bu, yenildiğin anlamına gelmez.</strong>
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="dark" id="chapter6">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER VI — RIP & TEAR</div>
+
+    <div class="doom-art">
+      <img src="images/doom-sigil.png"
+           alt="DOOM sigili"
+           class="art-image"
+           loading="lazy">
+    </div>
+
+    <h2>Bazen düşünmeyi bırakıp <em>devam etmek</em> gerekir.</h2>
+    <p>
+      Bir de DOOM var tabii. Şeytanların, cehennemin ve önüne
+      çıkan her şeyin içinden geçmenin oyunu.
+    </p>
+    <p>
+      Gerçek hayatın böyle çalışmadığını biliyoruz.
+      Burada bütün sorunları bir pompalıyla çözemiyorsun.
+      Bazen beklemek, sabretmek, tekrar çalışmak gerekiyor.
+    </p>
+    <p>
+      Ama önündeki şey korkutucu diye hareketsiz kalmak
+      zorunda değilsin. Küçük de olsa bir hamle yapabilirsin.
+    </p>
+    <p>
+      Bir deneme sınavı. Bir saat çalışma. Bir antrenman.
+      Bir kitap sayfası. Kötü geçen bir günün ardından
+      yeniden masaya oturmak.
+    </p>
+    <div class="quote">
+      Her gün destansı olmak zorunda değil.
+      Bazen tek yapman gereken bir sonraki adımı atmaktır.
+      <small>UNTIL IT IS DONE</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="chapter7">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER VII — THE NEW ROAD</div>
+    <h2>Sivas. Yeni bir görev. <em>Yeni bir başlangıç.</em></h2>
+    <p>
+      Bunca şeyden sonra çalıştın, uğraştın ve jandarma
+      astsubaylığını kazandın. Eğitim sürecinde de kolay
+      zamanlar geçirmedin. Kendini ait hissetmediğin ortamlarda
+      kaldın, bırakmayı düşündüğün günler oldu.
+    </p>
+    <p>
+      Buna rağmen devam ettin. Şimdi Sivas'ta görevinin başındasın.
+      Henüz yolun başındasın. Bu, hayatının son durağı olmak
+      zorunda değil.
+    </p>
+    <p>
+      Çünkü aklında başka bir hedef daha var: KPSS'ye hazırlanmak,
+      öğretmen olmak ve yıllardır emek verdiğin edebiyatın,
+      dilin ve düşüncenin dünyasına dönmek.
+    </p>
+    <p>
+      Belki bir iki yıl daha çalışacaksın. Belki yorulacaksın.
+      Belki planların değişecek. Ama bundan sonra atacağın
+      adımları, başkalarının senin için uygun gördüğü hayata
+      göre değil, gerçekten istediğin hayata göre atabilirsin.
+    </p>
+
+    <div class="timeline">
+      <article>
+        <h3>THE PAST — LİSE</h3>
+        <p>Demirler, dostluk, hayaller ve beraber büyüdüğümüz günler.</p>
+      </article>
+      <article>
+        <h3>THE STRUGGLE — YÜKSEK LİSANS</h3>
+        <p>Emek, hayal kırıklıkları ve Guts'ın bitmeyen yolculuğu.</p>
+      </article>
+      <article>
+        <h3>THE PRESENT — SİVAS</h3>
+        <p>Yeni sorumluluklar, yeni bir düzen ve kendi ayaklarının üzerinde durmak.</p>
+      </article>
+      <article>
+        <h3>THE FUTURE — ÖĞRETMENLİK</h3>
+        <p>KPSS, yeni bir mücadele ve kendi hayatını kurmak için başka bir adım.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<section class="dark" id="chapter8">
+  <div class="container reveal">
+    <div class="chapter">CHAPTER VIII — YOUR ARSENAL</div>
+    <h2>Bu yolda yanında <em>ne var?</em></h2>
+    <p>
+      Bir insanı yalnızca başına gelenler oluşturmaz.
+      Sevdikleri, düşündükleri, öğrendikleri ve bağ kurduğu
+      insanlar da onun bir parçasıdır.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>⚔ BERSERK</h3>
+        <p>Her şeye rağmen yürümek. Kendi karanlığının içinde yolunu bulmak.</p>
+      </article>
+      <article class="card">
+        <h3>▰ IRON & DISCIPLINE</h3>
+        <p>Lisedeki antrenmanlardan bugüne. Bir tekrar daha, bir adım daha.</p>
+      </article>
+      <article class="card">
+        <h3>✒ LITERATURE</h3>
+        <p>Dünyayı anlamak, kelimelerin arasında kendine yeni yollar açmak.</p>
+      </article>
+      <article class="card">
+        <h3>☠ DOOM</h3>
+        <p>Bazı günler cehennem kapıyı çalar. Sen de kapıyı açarsın.</p>
+      </article>
+      <article class="card">
+        <h3>∞ PHILOSOPHY</h3>
+        <p>Kolay cevaplarla yetinmemek. Kendi doğrularını aramak.</p>
+      </article>
+      <article class="card">
+        <h3>✦ FRIENDSHIP</h3>
+        <p>Yollar ayrı şehirlere düşse de eski günleri unutmamak.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="final" id="final">
+  <div class="container reveal">
+    <div class="chapter">FINAL CHAPTER — ANOTHER YEAR</div>
+
+    <h2>İyi ki doğdun,<br><em>Struggler.</em></h2>
+
+    <p>
+      Kardeşim, yaşadıklarının kolay olmadığını biliyorum.
+      Bazen ne kadar çabalasan da karşılığını alamadın.
+      Bazen ait olmadığın yerlerde ilerlemek zorunda kaldın.
+      Bazen geleceğin önünde koca bir karanlık gibi durdu.
+    </p>
+
+    <p>
+      Ama bugün burada, yeni bir yaşın başındasın.
+      Geçmişteki bütün savaşları çözmüş olman gerekmiyor.
+      Her şeyi yoluna koymuş olman da gerekmiyor.
+      Önünde hâlâ değiştirebileceğin şeyler var.
+    </p>
+
+    <p>
+      Umarım bir gün öğrencilerinin karşısında durur,
+      onlara yalnızca edebiyatı değil, düşünmeyi ve hayatı da
+      öğretirsin. Tıpkı İdacı gibi...
+    </p>
+
+    <p>
+      Umarım geriye dönüp baktığında bütün bu yılların
+      seni istediğin hayata yaklaştırdığını görürsün.
+    </p>
+
+    <p>
+      Ve umarım arada bir yine buluşuruz.
+      Ağırlıklardan, kitaplardan, hayattan konuşuruz.
+      Sonra konu bir şekilde yine Berserk'e gelir
+      ve sen yine Guts gibi dersin.
+    </p>
+
+    <div class="quote">
+      Dünya sana borçlu olduğu adaleti vermeyebilir.
+      Emeklerinin karşılığını hemen alamayabilirsin.
+      Bazen yanlış yerde olduğunu hissedebilirsin.
+      <br><br>
+      Ama kardeşim, henüz hikâyenin son sayfasında değilsin.
+      <small>KEEP STRUGGLING — ONE MORE REP, ONE MORE DAY</small>
+    </div>
+
+    <div class="seal">
+  <img src="images/berserk.png" alt="Brand of Sacrifice">
+</div>
+
+    <h2 class="last-line">Henüz bitmedi.</h2>
+
+    <p>
+      Daha kaldıracağımız demirler, tartışacağımız kitaplar,
+      konuşacağımız hikâyeler ve aşacağımız yollar var.
+    </p>
+
+    <p>
+      İyi ki doğdun dostum.<br>
+      İyi ki aynı hikâyenin bir döneminde yollarımız kesişmiş.
+    </p>
+
+    <div class="signature">
+      KEEP STRUGGLING.
+      <span>— LİSEDEKİ SPOR ARKADAŞINDAN</span>
+    </div>
+
+    <button class="btn" onclick="replayEnding()">
+      SON MESAJI TEKRAR OKU ↻
+    </button>
+  </div>
+</section>
+
+<footer>
+  MADE FOR A FRIEND WHO NEVER STOPPED FIGHTING.
+  <br><br>
+  THE BLACK SWORDSMAN
+</footer>
+
+<div id="toast">Hikâyen henüz bitmedi, kardeşim.</div>
+
+<script>
+const progress = document.getElementById('progress');
+
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width =
+    (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+} else {
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.classList.add('visible');
+  });
+}
+
+const canvas = document.getElementById('embers');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let width, height;
+let animationId;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  particles = Array.from({
+    length: Math.min(60, Math.floor(width / 15))
+  }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: Math.random() * 2 + 0.5,
+    speed: Math.random() * 0.5 + 0.15,
+    drift: (Math.random() - 0.5) * 0.5,
+    alpha: Math.random() * 0.5 + 0.1
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, width, height);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+    p.x += p.drift;
+
+    if (p.y < -5) {
+      p.y = height + 5;
+      p.x = Math.random() * width;
+    }
+
+    if (p.x < 0) p.x = width;
+    if (p.x > width) p.x = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200, 42, 49, ${p.alpha})`;
+    ctx.fill();
+  });
+
+  animationId = requestAnimationFrame(drawParticles);
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+drawParticles();
+
+function replayEnding() {
+  const toast = document.getElementById('toast');
+
+  toast.classList.add('show');
+
+  document.getElementById('home').scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth'
+  });
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
